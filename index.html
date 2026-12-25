@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+<title>Rahul Dahale, developer portfolio</title><div class="w" id="app"></div><script src="data.js"></script><script>
+const S=SITE,R='https://github.com/Rahul-Dahale/Rahul-Dahale.github.io';
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),u=s=>/^https:\/\//.test(s)?e(s):'#';
+const card=p=>`<a class="c" href="#p-${e(p.id)}"><div class="row"><img src="${e(p.icon)}" alt=""><div><b>${e(p.name)}</b><small>${e(p.cat)}</small></div></div><p class="sub">${e(p.desc)}</p></a>`;
+const sec=(id,t,type)=>`<h2 id="${id}">${t}</h2><div class="g">${S.projects.filter(p=>p.type==type).map(card).join('')}</div>`;
+const phone=()=>`<svg viewBox="0 0 260 500" aria-hidden="true"><rect x="8" y="8" width="244" height="484" rx="40" fill="var(--card)" stroke="var(--tx)" stroke-width="6"/><rect x="90" y="24" width="80" height="18" rx="9" fill="var(--tx)"/>${S.projects.slice(0,9).map((p,i)=>`<g class="f" style="animation-delay:-${i*.7}s"><image href="${e(p.icon)}" x="${35+i%3*68}" y="${80+Math.floor(i/3)*82}" width="54" height="54"/></g>`).join('')}<rect x="35" y="380" width="190" height="64" rx="20" fill="var(--ac)" opacity=".15"/><path d="M50 425l35-22 30 10 40-28 50 8" fill="none" stroke="var(--ac2)" stroke-width="4"/></svg>`;
+const nav=`<nav><b>${e(S.name)}</b><a href="#top">Home</a><a href="#software">Software</a><a href="#other">Projects</a><a href="${'https://github.com/Rahul-Dahale'}">GitHub</a></nav>`;
+function render(){document.documentElement.style.setProperty('--ac',S.accent);const h=location.hash.slice(1),p=h.startsWith('p-')&&S.projects.find(x=>x.id==h.slice(2));
+app.innerHTML=nav+(p?`<p><a href="#top">Back to home</a></p><div class="row"><img src="${e(p.icon)}" alt=""><div><h1 style="margin:0">${e(p.name)}</h1><small>${e(p.cat)}</small></div></div><p>${e(p.desc)}</p>
+${p.downloads.length?`<select id="os" aria-label="Choose your device">${p.downloads.map(d=>`<option value="${u(d[1])}">${e(d[0])}</option>`).join('')}</select> <button class="p" onclick="location.href=os.value">Download</button>`:''}
+<h2>Details</h2><div class="c" style="white-space:pre-line">${e(p.details)}</div><p><a href="https://github.com/Rahul-Dahale/${encodeURIComponent(p.id)}">View source code</a></p>
+<h2>Feedback</h2><textarea id="fb" rows="4" placeholder="What worked, and what didn’t?"></textarea><button class="p" onclick="send('${e(p.id)}')">Continue on GitHub</button><small>Feedback is posted publicly as a GitHub issue and needs a GitHub account.</small>`
+:`<header class="hero" id="top"><div><h1>${e(S.headline)}</h1><p class="sub">${e(S.about)}</p><a class="btn" href="#software">View my apps</a></div>${phone()}</header>${sec('software','Software','software')}${sec('other','Other projects','other')}`)+`<footer><b>Let’s work together</b><small>Open to collaboration and open-source contributions.</small><a href="https://github.com/Rahul-Dahale">View GitHub profile</a></footer>`}
+function send(id){if(fb.value.trim())open(R+'/issues/new?title='+encodeURIComponent('Feedback: '+id)+'&body='+encodeURIComponent(fb.value));else fb.focus()}
+onhashchange=()=>{render();const t=document.getElementById(location.hash.slice(1));t?t.scrollIntoView():scrollTo(0,0)};render()
+</script>
